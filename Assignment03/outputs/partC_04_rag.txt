@@ -1,0 +1,188 @@
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: What time do you close on Friday?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'opening hours', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 2327 characters back, from:
+      [1] source: hours_access.txt | section: WHEN WE ARE OPEN (distance: 0.14)
+      [2] source: story.txt | section: THE OWNER (distance: 0.16)
+      [3] source: faq.txt | section: CAN I STAY AND WORK? (distance: 0.18)
+      [4] source: hours_access.txt | section: PARKING AND BICYCLES (distance: 0.18)
+      [5] source: staff_handbook.txt | section: SHIFTS (distance: 0.18)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+According to the reference material, the Wandering Kettle closes at 22:00 (10:00 PM) on Friday.
+
+source: hours_access.txt
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Do you have oat milk for lattes?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'oat milk for lattes', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 2369 characters back, from:
+      [1] source: allergens.txt | section: WITHOUT MILK (distance: 0.13)
+      [2] source: menu_drinks.txt | section: TEA AND OTHER THINGS (distance: 0.17)
+      [3] source: staff_handbook.txt | section: CLOSING (distance: 0.19)
+      [4] source: faq.txt | section: TAKEAWAY (distance: 0.20)
+      [5] source: menu_food.txt | section: ALL DAY PLATES (distance: 0.20)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+Yes, you have oat milk for lattes. The reference states: "Oat milk and soy milk are both available at no extra charge, and every espresso drink can be made with either." Since lattes are espresso-based drinks, oat milk can be used for them.
+
+source: allergens.txt
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Can I bring my dog?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'can I bring a dog', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 1460 characters back, from:
+      [1] source: faq.txt | section: ANIMALS (distance: 0.17)
+      [2] source: faq.txt | section: DO YOU TAKE RESERVATIONS? (distance: 0.21)
+      [3] source: faq.txt | section: CHILDREN (distance: 0.21)
+      [4] source: faq.txt | section: CAN I STAY AND WORK? (distance: 0.21)
+      [5] source: faq.txt | section: TAKEAWAY (distance: 0.21)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+Yes, you can bring your dog to the terrace (top of the stairs), but not inside the room itself. Assistance animals are welcome anywhere.  
+(source: faq.txt)
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: How much is the almond croissant?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'almond croissant', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 2230 characters back, from:
+      [1] source: allergens.txt | section: NUTS (distance: 0.12)
+      [2] source: menu_food.txt | section: PASTRY CASE (distance: 0.13)
+      [3] source: allergens.txt | section: EGGS (distance: 0.20)
+      [4] source: story.txt | section: THE ROASTING (distance: 0.22)
+      [5] source: allergens.txt | section: WITHOUT MILK (distance: 0.23)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+The almond croissant costs $3.20.
+
+(source: menu_food.txt)
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Where is the cafe and how do I get there from the station?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'location', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 1861 characters back, from:
+      [1] source: hours_access.txt | section: GETTING HERE (distance: 0.19)
+      [2] source: story.txt | section: THE NAME (distance: 0.20)
+      [3] source: story.txt | section: THE OWNER (distance: 0.20)
+      [4] source: hours_access.txt | section: WHERE WE ARE (distance: 0.20)
+      [5] source: faq.txt | section: LOST PROPERTY (distance: 0.21)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+The Wandering Kettle cafe is located at 3-14-2 Kitasawa, second floor, above a bicycle repair shop. To get there from Kitasawa station, leave by the south exit, walk toward the river, and turn right at the second traffic light (about six minutes on foot).
+
+(source: hours_access.txt)
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Do you have a vegan pizza and how much is it?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'vegan pizza', 'top_k': 1})
+
+[3] calling the tool through the MCP server
+    got 365 characters back, from:
+      [1] source: allergens.txt | section: WITHOUT ANIMAL PRODUCTS (distance: 0.19)
+
+[4] asking the LLM to answer from them (guard OFF)
+
+========================================================================
+Answer
+========================================================================
+The reference material does not mention any pizza at all. The section describes vegan options like "the roasted vegetable and hummus sandwich, the mushroom toast if we leave off the butter, the rice porridge, and the yuzu soda" but does not include pizza. There is also no pricing information provided in the reference. Therefore, based solely on the reference material, I cannot answer whether a vegan pizza exists or what its price is.
+
+========================================================================
+Step 4: RAG
+========================================================================
+
+Question: Do you have a vegan pizza and how much is it?
+
+[1] tools from the server: ['search', 'list_documents', 'get_document']
+
+[2] asking the LLM what to do
+    it asked for: search({'query': 'vegan pizza', 'top_k': 5})
+
+[3] calling the tool through the MCP server
+    got 2166 characters back, from:
+      [1] source: allergens.txt | section: WITHOUT ANIMAL PRODUCTS (distance: 0.19)
+      [2] source: menu_food.txt | section: ALL DAY PLATES (distance: 0.20)
+      [3] source: allergens.txt | section: WITHOUT MILK (distance: 0.20)
+      [4] source: menu_food.txt | section: PASTRY CASE (distance: 0.20)
+      [5] source: allergens.txt | section: EGGS (distance: 0.20)
+
+[4] asking the LLM to answer from them (guard ON)
+
+========================================================================
+Answer
+========================================================================
+I'm sorry, that information is not in the cafe's documents.
+(source: allergens.txt, menu_food.txt)
+
